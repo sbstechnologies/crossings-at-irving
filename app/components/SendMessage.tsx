@@ -9,8 +9,7 @@ import { toast } from "react-hot-toast";
 import { siteConfig } from "@/app/config/content";
 import { gtmEvent } from "@/app/lib/gtm";
 import ThankYouDialog from "@/app/components/ThankYouDialog";
-
-const turnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
+import { turnstileSiteKey } from "@/app/components/turnstileSiteKey";
 
 export default function SendMessage() {
   const router = useRouter();
