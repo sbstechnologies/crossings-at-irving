@@ -99,6 +99,12 @@ export const metadata: Metadata = {
 
   applicationName: COMPANY_NAME,
 
+ // Google Search Console Verification
+  verification: {
+    google: "w6RctzZEqFDSygKKJs3TUvSY6hc34jrLnjChoB-yNbc",
+  },
+
+
   authors: [
     {
       name: COMPANY_NAME,
