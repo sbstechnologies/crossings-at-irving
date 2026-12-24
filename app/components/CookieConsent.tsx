@@ -229,7 +229,7 @@ export default function CookieConsent() {
           role="dialog"
           aria-labelledby="cookie-banner-title"
           aria-describedby="cookie-banner-description"
-          className="fixed bottom-3 right-3 z-50 w-[calc(100%-24px)] max-w-[340px] overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-[0_12px_40px_rgba(15,23,42,0.18)] sm:bottom-5 sm:right-5"
+          className="fixed bottom-3 right-3 z-50 w-[calc(100%-24px)] max-w-85 overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-[0_12px_40px_rgba(15,23,42,0.18)] sm:bottom-5 sm:right-5"
         >
           {/* Header */}
           <div className="flex items-center gap-2.5 border-b border-gray-100 bg-[#F7F8FC] px-3.5 py-3">
@@ -256,7 +256,7 @@ export default function CookieConsent() {
           <div className="px-3.5 pt-3">
             <p
               id="cookie-banner-description"
-              className="text-[10px] leading-[1.5] text-gray-600"
+              className="text-[10px] leading-normal text-gray-600"
             >
               We use cookies and analytics technologies to improve your browsing
               experience, understand website usage, and enhance our services.
