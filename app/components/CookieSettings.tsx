@@ -45,7 +45,7 @@ export default function CookieSettings({
   if (!open) return null;
 
   return (
-    <div className="fixed inset-0 z-[70] flex items-center justify-center p-3 sm:p-5">
+    <div className="fixed inset-0 z-70 flex items-center justify-center p-3 sm:p-5">
       {/* Overlay */}
       <button
         type="button"
@@ -59,7 +59,7 @@ export default function CookieSettings({
         role="dialog"
         aria-modal="true"
         aria-labelledby="cookie-settings-title"
-        className="relative z-10 w-full max-w-[440px] overflow-hidden rounded-2xl border border-white/70 bg-[#FFFDF8] shadow-[0_20px_60px_rgba(0,0,0,0.25)]"
+        className="relative z-10 w-full max-w-110 overflow-hidden rounded-2xl border border-white/70 bg-[#FFFDF8] shadow-[0_20px_60px_rgba(0,0,0,0.25)]"
       >
         {/* Header */}
         <div className="relative bg-[#213A70] px-4 py-3.5 text-white sm:px-5">
@@ -221,7 +221,7 @@ function CookieCategory({
           >
             <span
               className={`h-3.5 w-3.5 rounded-full bg-white shadow-sm transition-transform ${
-                checked ? "translate-x-[18px]" : "translate-x-1"
+                checked ? "translate-x-4.5" : "translate-x-1"
               }`}
             />
           </button>
