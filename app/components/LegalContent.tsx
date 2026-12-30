@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 
 import { Instrument_Serif, Plus_Jakarta_Sans } from "next/font/google";
 import { siteConfig } from "../config/content";
+import { openCookieBanner } from "@/app/components/CookieConsent";
 
 const instrument = Instrument_Serif({
   subsets: ["latin"],
@@ -271,7 +272,15 @@ export default function LegalContent() {
             Right to Opt-Out:
           </strong>{" "}
           You may opt out of the processing of personal information for targeted
-          advertising through our Cookie Preference Manager.
+          advertising through our{" "}
+          <button
+            type="button"
+            onClick={openCookieBanner}
+            className="inline cursor-pointer font-semibold text-[#294B86] hover:underline"
+          >
+            Cookie Preference Manager
+          </button>
+          .
         </motion.p>
 
         <motion.p className="font-[Plus_Jakarta_Sans] text-[18px] font-normal leading-[1.9] tracking-[0.01em] text-[#4B4B4B]">
@@ -302,7 +311,15 @@ export default function LegalContent() {
           is a small text file stored on your computer, mobile phone, or other
           device that helps improve your browsing experience and enables certain
           website features. We categorize cookies into different functional
-          groups that you can manage at any time through our Cookie Settings.
+          groups that you can manage at any time through our{" "}
+          <button
+            type="button"
+            onClick={openCookieBanner}
+            className="inline cursor-pointer font-semibold text-[#294B86] hover:underline"
+          >
+            Cookie Settings
+          </button>
+          .
         </motion.p>
 
         <motion.p className="font-[Plus_Jakarta_Sans] text-[18px] font-normal leading-[1.9] tracking-[0.01em] text-[#4B4B4B] mb-5">

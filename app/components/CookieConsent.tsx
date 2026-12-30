@@ -16,6 +16,12 @@ import {
 const GTM_ID = "GTM-5PZ95MP6";
 const CLARITY_ID = "y4h2idbufv";
 const COOKIE_STORAGE_KEY = "cookieConsent";
+export const OPEN_COOKIE_BANNER_EVENT = "open-cookie-banner";
+
+export function openCookieBanner(): void {
+  if (typeof window === "undefined") return;
+  window.dispatchEvent(new Event(OPEN_COOKIE_BANNER_EVENT));
+}
 
 type ConsentSettings = {
   necessary: boolean;
@@ -147,6 +153,35 @@ export default function CookieConsent() {
     } finally {
       setMounted(true);
     }
+  }, []);
+
+  useEffect(() => {
+    const handleOpenBanner = () => {
+      try {
+        const savedConsent = window.localStorage.getItem(COOKIE_STORAGE_KEY);
+
+        if (savedConsent) {
+          const settings = JSON.parse(savedConsent) as Partial<ConsentSettings>;
+          setPerformance(settings.performance === true);
+          setMarketing(settings.marketing === true);
+        } else {
+          setPerformance(false);
+          setMarketing(false);
+        }
+      } catch (error) {
+        console.error("Unable to read cookie preferences:", error);
+        setPerformance(false);
+        setMarketing(false);
+      }
+
+      setShowSettings(false);
+      setShowBanner(true);
+    };
+
+    window.addEventListener(OPEN_COOKIE_BANNER_EVENT, handleOpenBanner);
+    return () => {
+      window.removeEventListener(OPEN_COOKIE_BANNER_EVENT, handleOpenBanner);
+    };
   }, []);
 
   const saveConsent = (analytics: boolean, ads: boolean): void => {

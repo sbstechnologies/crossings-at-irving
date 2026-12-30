@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUp } from "lucide-react";
 import Image from "next/image";
+import { openCookieBanner } from "@/app/components/CookieConsent";
 
 export default function FooterLegalBar() {
   return (
@@ -27,6 +28,18 @@ export default function FooterLegalBar() {
               </Link>
             </div>
           ))}
+
+          <div className="inline-flex items-center">
+            <span className="mx-2 text-white/20">·</span>
+
+            <button
+              type="button"
+              onClick={openCookieBanner}
+              className="cursor-pointer text-white/40 hover:text-white/70 transition-colors"
+            >
+              Cookie Settings
+            </button>
+          </div>
 
           <div className="px-4">
             <Image
